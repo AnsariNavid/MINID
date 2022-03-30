@@ -1,9 +1,8 @@
 %% Load
 % clear
 load('target_test.mat')
-load('photonic_net_4_100_100_w_b.mat')
+load('photonic_net_3_100_50_100_w_b.mat')
 load('spects_Si_Tio2_Au_Ag_H2O_test.mat')
-
 load('lower_upper_bound_sphere.mat')
 
 

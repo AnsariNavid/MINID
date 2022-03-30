@@ -1,39 +1,12 @@
-%% Load
-% clear
-% load('dataset_approx_spec.mat')
-% load('u_l_auto_bound_saved.mat')
-% load('Z:\Neural Computational Design\Paper Material\Relu_color ramp\Epson Relu\numpy_w_b.mat')
-% load('../44ink_net_w_b.mat')
-load('Z:\Neural Computational Design\Paper Material\NN Painting  Ink Selection\Kmeans_coreset_200_approx_spec.mat')
-% load('Z:\Neural Computational Design\large NN test\Ink\4layer_1000_ink_w_b.mat')
-
-%% Test vals
- for n_layer= 2:size(w_numpy,2)/2
-     n_layer
-%Load the weights and biases of the neural net.
-w_b_net = w_numpy(1:2*(n_layer));
-% Calculate the tight bounds for big M problrm, if available load them
-% instead.
-% [u_h, l_h] = l_u_calc(w_b_net);
-net_ind = size(w_b_net,2);
-depth_ind = net_ind/2;
-
-
-lower_bound{1} = 0;
-upper_bound{1} = 1;
-
-    for n_neuron = 1:size(w_numpy{2*n_layer-1},1)
-        n_neuron
-
+function [lower_bound, upper_bound] = loop_main2(n_neuron, lower_bound, upper_bound, depth_ind, w_b_net)
+        
         lay_neuron_size(1) = size(double(w_b_net{1})',1);
         for lay =1:depth_ind
             w{lay} = double(w_b_net{2*lay-1})';
-
             b{lay} = double(w_b_net{2*lay});
-
             lay_neuron_size(lay+1) = size(w{lay},2);
         end
-
+%         x_b = binvar(1,lay_neuron_size(1));
 
         %% Initializing the variables
         %Load the target spectra to be reproduced.
@@ -44,7 +17,11 @@ upper_bound{1} = 1;
         input_size = 1; 
 
         % Define the variables and set the always active and always deactive relus.
-        x{1} = sdpvar(input_size,lay_neuron_size(1));
+
+        x{1} = intvar(input_size,lay_neuron_size(1));
+
+        
+        
         for lay =2:depth_ind-1
             x{lay} = sdpvar(input_size,lay_neuron_size(lay));
             z{lay-1} = binvar(input_size,lay_neuron_size(lay));
@@ -68,22 +45,17 @@ upper_bound{1} = 1;
         end
 
         % Define the selection constraints.
-        constraints = [constraints, 0 <= x{1} , x{1} <= 1];
+         constraints = [constraints, 0 <= x{1} , x{1} <= repmat(x_b,[input_size 1]), sum(x_b)<=2];
 
         % Define the objective
         objective =   out{depth_ind-1};
-        options = sdpsettings('solver','gurobi', 'gurobi.IntFeasTol', 1e-9, 'gurobi.Threads', 0, 'gurobi.TimeLimit', 5, 'verbose', 0);
+        options = sdpsettings('solver','gurobi', 'gurobi.IntFeasTol', 1e-9, 'gurobi.Threads', 0, 'gurobi.TimeLimit', 150, 'savesolveroutput',1);
         sol = optimize(constraints, objective, options);
-        lower_bound{n_layer}(n_neuron) = double(out{depth_ind-1})-1e-6;
+        lower_bound = double(sol.solveroutput.result.objbound)-1e-6;
 
         % Define the objective
         objective =   -out{depth_ind-1};
-        options = sdpsettings('solver','gurobi', 'gurobi.IntFeasTol', 1e-9, 'gurobi.Threads', 0, 'gurobi.TimeLimit', 5, 'verbose', 0);
+        options = sdpsettings('solver','gurobi', 'gurobi.IntFeasTol', 1e-9, 'gurobi.Threads', 0, 'gurobi.TimeLimit', 150, 'savesolveroutput',1);
         sol = optimize(constraints, objective, options);
-        upper_bound{n_layer}(n_neuron) = double(out{depth_ind-1})+1e-6;
-    end
-
+        upper_bound = -double(sol.solveroutput.result.objbound)+1e-6;
  end
-save('lower_upper_bound_Ink.mat','lower_bound','upper_bound')
-
-
