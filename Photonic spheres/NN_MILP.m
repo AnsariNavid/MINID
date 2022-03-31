@@ -9,8 +9,8 @@ run([experimentPath '/params.m'])
 
 load([experimentPath '/' NET_WEIGHTS])
 % Define number of workers for parallelization (arg) (default = 128)
-delete(gcp('nocreate'))
-parpool(POOLSIZE)
+% delete(gcp('nocreate'))
+% parpool(POOLSIZE)
 %%
 load([experimentPath '/' NET_WEIGHTS])
 % Target to be optimized for
@@ -57,8 +57,17 @@ for n_cnt=1:size(n_target,2)
     input_size = size(target,1);
     Z = sdpvar(input_size,201);
     % Define the variables and set the always active and always deactive relus.
-    x_in = intvar(input_size,lay_neuron_size(1));
-    x{1} = x_in/7;
+    
+    
+
+    if EXPERIMENT_TYPE == 'Material_Selection'
+        %to be added
+    elseif EXPERIMENT_TYPE == 'Nano-Photonics_Integer'
+        x_in = intvar(input_size,lay_neuron_size(1));
+        x{1} = x_in/7;
+    elseif EXPERIMENT_TYPE == 'Nano-Photonics_Rounded'
+        x{1} = sdpvar(input_size,lay_neuron_size(1));
+    end
     
     % Initializing the MILP reformulation of the neural network
     for lay =2:depth_ind
@@ -81,10 +90,12 @@ for n_cnt=1:size(n_target,2)
     end
 
     % Define the selection constraints arg
-    if EXPERIMENT_TYPE == 2
+    if EXPERIMENT_TYPE == 'Material_Selection'
         constraints = [constraints, 0 <= x{1} , x{1} <= repmat(x_b,[input_size 1]), sum(x_b)<=2, Z >= (y-target), Z >= -(y-target)];
-    elseif EXPERIMENT_TYPE == 1
-        constraints = [constraints, 0 <= x{1} , x_in <= 7, Z >= (y-target), Z >= -(y-target)];
+    elseif EXPERIMENT_TYPE == 'Nano-Photonics_Integer'
+        constraints = [constraints, 0 <= x_in , x_in <= 7, Z >= (y-target), Z >= -(y-target)];
+    elseif EXPERIMENT_TYPE == 'Nano-Photonics_Rounded'
+        constraints = [constraints, 0 <= x{1} , x{1} <= 1, Z >= (y-target), Z >= -(y-target)];
     end
 
     % Define the objective

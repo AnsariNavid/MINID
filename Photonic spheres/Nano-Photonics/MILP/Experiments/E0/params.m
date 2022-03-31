@@ -1,4 +1,4 @@
-POOLSIZE = 128;
+POOLSIZE = 8;
 
 NET_WEIGHTS = 'photonic_net_3_100_50_100_w_b.mat';
 OPTIMIZATION_TARGET = 'spects_Si_Tio2_Au_Ag_H2O_test.mat';
