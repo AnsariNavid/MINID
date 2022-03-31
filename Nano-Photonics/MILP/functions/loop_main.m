@@ -20,9 +20,16 @@ function [lower_bound, upper_bound] = loop_main(n_neuron, lower_bound, upper_bou
 
        %x{1} = intvar(input_size,lay_neuron_size(1));   %%%%
                                                         %%%%
-        x_in = intvar(input_size,lay_neuron_size(1));   %%%%
-        x{1} = x_in/7;                                  %%%%
-        
+                                %%%%
+     if EXPERIMENT_TYPE == 'Material_Selection'
+        %to be added
+    elseif EXPERIMENT_TYPE == 'Nano-Photonics_Integer'
+        x_in = intvar(input_size,lay_neuron_size(1));
+        x{1} = x_in/7;
+    elseif EXPERIMENT_TYPE == 'Nano-Photonics_Rounded'
+        x{1} = sdpvar(input_size,lay_neuron_size(1));
+    end
+    
         
         for lay =2:depth_ind-1
             x{lay} = sdpvar(input_size,lay_neuron_size(lay));
@@ -46,9 +53,14 @@ function [lower_bound, upper_bound] = loop_main(n_neuron, lower_bound, upper_bou
                 ];
         end
 
-        % Define the selection constraints.
-        constraints = [constraints, 0 <= x{1} , x_in <= 7];                                             %%%%
-%         constraints = [constraints, 0 <= x{1} , x{1} <= repmat(x_b,[input_size 1]), sum(x_b)<=2];     %%%%
+
+    if EXPERIMENT_TYPE == 'Material_Selection'
+        constraints = [constraints, 0 <= x{1} , x{1} <= repmat(x_b,[input_size 1]), sum(x_b)<=2];
+    elseif EXPERIMENT_TYPE == 'Nano-Photonics_Integer'
+        constraints = [constraints, 0 <= x_in , x_in <= 7];
+    elseif EXPERIMENT_TYPE == 'Nano-Photonics_Rounded'
+        constraints = [constraints, 0 <= x{1} , x{1} <= 1];
+    end
 
         % Define the objective
         objective =   out{depth_ind-1};

@@ -34,12 +34,12 @@ for n_layer= 2:size(w_numpy,2)/2
             disp(n_neuron)
             [lower_bound(n_neuron), upper_bound(n_neuron)] = loop_main(n_neuron, lower_bound_all, upper_bound_all, depth_ind, w_b_net);
         end
-    elseif EXPERIMENT_TYPE == 2
-        parfor n_neuron = 1:size(w_numpy{2*n_layer-1},2)
-            disp(n_neuron);
-            [lower_bound(n_neuron), upper_bound(n_neuron)] = loop_main2(n_neuron, lower_bound_all, upper_bound_all, depth_ind, w_b_net);
-
-        end 
+%     elseif EXPERIMENT_TYPE == 2
+%         parfor n_neuron = 1:size(w_numpy{2*n_layer-1},2)
+%             disp(n_neuron);
+%             [lower_bound(n_neuron), upper_bound(n_neuron)] = loop_main2(n_neuron, lower_bound_all, upper_bound_all, depth_ind, w_b_net);
+% 
+%         end 
     end
     % Stack calculated bounds
     lower_bound_all{n_layer} = lower_bound;
