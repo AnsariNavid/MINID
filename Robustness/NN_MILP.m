@@ -2,7 +2,7 @@
 % clear
 % load('Z:\Neural Computational Design\Paper Material\NN Painting  Ink Selection\Kmeans_coreset_200_approx_spec.mat')
 
-% load('Z:\Neural Computational Design\MILP convs layers\canon net\NN_metamaterial_w_b.mat')
+% load(z'Z:\Neural Computational Design\MILP convs layers\canon net\NN_metamaterial_w_b.mat')
 load('backprob_spec_NA.mat')
 load('backprob_designs_NA.mat')
 load('NN_metamaterial_4lay_500_w_b.mat')

@@ -3,20 +3,20 @@ addpath('functions')
 %% Load
 %Load the weights and biases of the neural net.
 e = 0;
-basePath = 'Experiments/E%i';
+basePath = 'Nano-Photonics/MILP/Experiments/E%i/';
 experimentPath = sprintf(basePath,e);
-run([experimentPath '/params.m'])
+run([experimentPath 'params.m'])
 
-load([experimentPath '/' NET_WEIGHTS])
+load([experimentPath NET_WEIGHTS])
 % Define number of workers for parallelization (arg) (default = 128)
 % delete(gcp('nocreate'))
 % parpool(POOLSIZE)
 %%
-load([experimentPath '/' NET_WEIGHTS])
+load([experimentPath NET_WEIGHTS])
 % Target to be optimized for
-load([experimentPath '/' OPTIMIZATION_TARGET])
+load([experimentPath OPTIMIZATION_TARGET])
 %Upper bounds and lower bounds
-load([experimentPath '/' BOUNDS_OUTPUT_FILENAME])
+load([experimentPath BOUNDS_OUTPUT_FILENAME])
 
 %% Test vals
 
@@ -61,7 +61,7 @@ for n_cnt=1:size(n_target,2)
     
 
     if EXPERIMENT_TYPE == 'Material_Selection'
-        %to be added
+        x{1} = sdpvar(input_size,lay_neuron_size(1));
     elseif EXPERIMENT_TYPE == 'Nano-Photonics_Integer'
         x_in = intvar(input_size,lay_neuron_size(1));
         x{1} = x_in/7;
@@ -113,4 +113,4 @@ for n_cnt=1:size(n_target,2)
 
 end
 % save name (arg)
-save([experimentPath '/' INTEGER_INVERSION_OUTPUT_FILENAME], 'time_all','optimal_integer_design_all','optimal_integer_spec_all','obj_all','gt_spec_all')
+save([experimentPath INTEGER_INVERSION_OUTPUT_FILENAME], 'time_all','optimal_integer_design_all','optimal_integer_spec_all','obj_all','gt_spec_all')

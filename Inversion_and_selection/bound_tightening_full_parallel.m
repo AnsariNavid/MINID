@@ -43,7 +43,7 @@ for n_layer= 2:size(w_numpy,2)/2
     
     
 end
-save('lower_upper_bound_Ink_50_50_constraint.mat','lower_bound_all','upper_bound_all')
+save(BOUNDS_OUTPUT_FILENAME,'lower_bound_all','upper_bound_all')
 
  
  

@@ -1,0 +1,51 @@
+disp("Experiments:")
+disp("1. Nano-Photonics Inversion (Rounded)")
+disp("2. Nano-Photonics Integer-Constrained Inversion")
+disp("3. Material Selection")
+disp("4. Material Selection (Inversison)")
+disp("5. Robustness")
+disp("6. Softrobot")
+disp("7. Contoning Inversion (Rounded)")
+disp("8. Contoning Integer-Constrained Inversion")
+disp("9. Contoning Integer + Rounded")
+e = input("Please enter the experiment number:");
+
+
+switch e
+    case 1 % Nano-Photonics Inversion (Rounded)
+        run("Nano-Photonics/MILP/bound_tightening_full_parallel.m")
+        run("Nano-Photonics/MILP/NN_MILP_rounded.m")
+    case 2 % Nano-Photonics Integer-Constrained Inversion
+        run("Nano-Photonics/MILP/bound_tightening_full_parallel.m")
+        run("Nano-Photonics/MILP/NN_MILP_integer.m")
+    case 3 % Material Selection
+        run("Inversion_and_selection/bound_tightening_full_parallel.m")
+        run("Inversion_and_selection/NN_MILP.m")
+    case 4 % Material Selection (Inversison)
+        run("Inversion_and_selection/bound_tightening_full_parallel.m")
+        run("Inversion_and_selection/NN_MILP_parallel.m")
+    case 5 % Robustness
+        run("Robustness/bound_tightening_parallel_relu_lays.m")
+        run("Robustness/bound_tightening_parallel.m")
+        run("Robustness/NN_MILP.m")
+        run("Robustness/sample_organizer.m")
+        run("Robustness/plot_gen")
+    case 6 %Softrobot
+        run("Softrobot/bound_tightening_full_parallel.m")
+        run("Softrobot/NN_MILP_parallel.m")
+    case 7 %Contoning Inversion (Rounded)
+        run("Contoning/bound_tightening_full_parallel.m")
+        run("Contoning/rounded_inversion.m")
+        run("Contoning/plot_gen.m")
+    case 8 %Contoning Integer-Constrained Inversion
+        run("Contoning/bound_tightening_full_parallel.m")
+        run("Contoning/NN_MILP_integer_optimal.m")
+        run("Contoning/plot_gen.m")
+    case 9 %Contoning Integer + Rounded
+        run("Contoning/bound_tightening_full_parallel.m")
+        run("Contoning/rounded_inversion.m")
+        run("Contoning/NN_MILP_integer_optimal.m")
+        run("Contoning/plot_gen.m")
+    case 10
+    case 11
+end

@@ -55,7 +55,7 @@ for n_cnt=1:size(n_target,2)
     Z = sdpvar(input_size,31);
     % Define the variables and set the always active and always deactive relus.
 %     x{1} = intvar(input_size,lay_neuron_size(1));
-x{1} = sdpvar(input_size,lay_neuron_size(1));
+    x{1} = sdpvar(input_size,lay_neuron_size(1));
 %     x{1} = round(design);
     for lay =2:depth_ind
         x{lay} = sdpvar(input_size,lay_neuron_size(lay),'full');

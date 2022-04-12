@@ -3,7 +3,7 @@ addpath('functions')
 %% Load
 %Load the weights and biases of the neural net.
 e = 0;
-basePath = 'Experiments/E%i';
+basePath = 'Nano-Photonics/MILP/Experiments/E%i';
 experimentPath = sprintf(basePath,e);
 run([experimentPath '/params.m'])
 
