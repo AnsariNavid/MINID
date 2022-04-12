@@ -1,6 +1,6 @@
 %% Load
 clear
-load('../soft_robot_w_b_128_128.mat')
+load('soft_robot_w_b_128_128.mat')
 % load('Z:\Inversion with uncertainty\SoftRobot\soft_robot_w_b.mat')
 
 %% Test vals
