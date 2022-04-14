@@ -1,13 +1,13 @@
+clear
 %% Load
-% clear
-load('target_test.mat')
-load('photonic_net_3_100_50_100_w_b.mat')
-load('spects_Si_Tio2_Au_Ag_H2O_test.mat')
-load('lower_upper_bound_sphere.mat')
+% Net weights and biases
+load('Data/photonic_net_3_100_50_100_w_b.mat')
 
+% Target to be optimized for
+load('Data/spects_Si_Tio2_Au_Ag_H2O_test.mat')
 
-
-
+%Upper bounds and lower bounds
+load('Data/lower_upper_bound_sphere.mat')
 %% Test vals
 
 l_h = lower_bound_all;
@@ -29,11 +29,10 @@ for lay =1:depth_ind
 end
 
 
-%% Initializing the variables
-
 time_all_nonint = [];
 rounded_design_all = [];
 rounded_spec_all=[];
+gt_spec_all = [];
 
 n_target=1:6:100;
 for n_cnt=1:size(n_target,2)
@@ -84,5 +83,6 @@ for n_cnt=1:size(n_target,2)
     rounded_design_all{n_cnt} = round(double(x{1}*7));
     rounded_spec_all{n_cnt} = SimpleNeuralNet(round(double(x{1}*7)/7));
     obj_val_all{n_cnt} = sum(sum(abs(SimpleNeuralNet(round(double(x{1}*7))/7)-target)));
+    gt_spec_all{n_cnt} = target;
 end
-save('rounded_inversion.mat','time_all_nonint','rounded_design_all','rounded_spec_all','obj_val_all','gt_spec_all')
+save('Data/rounded_inversion.mat','time_all_nonint','rounded_design_all','rounded_spec_all','obj_val_all','gt_spec_all')

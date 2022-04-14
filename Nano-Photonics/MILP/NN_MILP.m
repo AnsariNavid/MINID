@@ -1,14 +1,13 @@
 clear
 %% Load
-% load('target_test.mat')
-load('photonic_net_4_100_100_w_b.mat')
+% Net weights and biases
+load('Data/photonic_net_3_100_50_100_w_b.mat')
 
 % Target to be optimized for
-load('spects_Si_Tio2_Au_Ag_H2O_test.mat')
+load('Data/spects_Si_Tio2_Au_Ag_H2O_test.mat')
 
 %Upper bounds and lower bounds
-load('lower_upper_bound_sphere.mat')
-
+load('Data/lower_upper_bound_sphere.mat')
 %% Test vals
 
 l_h = lower_bound_all;
@@ -76,7 +75,7 @@ for n_cnt=1:size(n_target,2)
     % Define the objective
     objective =   sum(sum(Z));
     
-    %Optimization params (arg)
+    %Optimization params
     options = sdpsettings('solver','gurobi', 'gurobi.Threads', 0,  'gurobi.MIPFocus', 0);
     tic
     sol = optimize(constraints, objective, options);
@@ -85,6 +84,5 @@ for n_cnt=1:size(n_target,2)
     optimal_integer_spec_all{n_cnt} = double(y);
     obj_all{n_cnt} = double(objective);
     gt_spec_all{n_cnt} = target;
-
 end
-save('integer_inversion.mat','time_all','optimal_integer_design_all','optimal_integer_spec_all','obj_all','gt_spec_all')
+save('Data/integer_inversion.mat','time_all','optimal_integer_design_all','optimal_integer_spec_all','obj_all','gt_spec_all')

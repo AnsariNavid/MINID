@@ -1,35 +1,32 @@
 %% Load
-% clear
-% load('Z:\Neural Computational Design\Paper Material\NN Painting  Ink Selection\Kmeans_coreset_200_approx_spec.mat')
+clear
 
-load('8ink_net_4lay_150_w_b.mat')
-load('lower_upper_bound_8ink_net_4lay_150.mat')
-load('gray_spec_gt')
+% Net weights and biases
+load('Data/8ink_net_4lay_150_w_b.mat')
+
+%Upper bounds and lower bounds
+load('Data/lower_upper_bound_8ink_net_4lay_150.mat')
+
+% Target to be optimized for
+load('Data/gray_spec_gt')
 %% Test vals
-% for i=1:10
-%     w_numpy{i}(abs(w_numpy{i})<1e-3)=0;
-% end
+
 l_h = lower_bound_all;
 u_h = upper_bound_all;
-% for i=1:4
-%   l_h{i} = lower_bound{i}-1e-16;
-%   u_h{i} = upper_bound{i}+1e-16;
-% end
-
-%Load the weights and biases of the neural net.
 w_b_net = w_numpy;
-% Calculate the tight bounds for big M problrm, if available load them
-% instead.
 
+
+% Determine the size and depth of the net
 net_ind = size(w_b_net,2);
 depth_ind = net_ind/2;
 
+% Number of neurons in the first layer
 lay_neuron_size(1) = size(double(w_b_net{1})',1);
+
+% Initializing the MILP reformulation of the neural network
 for lay =1:depth_ind
     w{lay} = double(w_b_net{2*lay-1})';
-    
     b{lay} = double(w_b_net{2*lay});
-    
     lay_neuron_size(lay+1) = size(w{lay},2);
 end
 
@@ -55,23 +52,6 @@ for lay =2:depth_ind
     x{lay} = sdpvar(input_size,lay_neuron_size(lay),'full');
     z{lay-1} = binvar(input_size,lay_neuron_size(lay),'full');
     out{lay-1} = x{lay-1} * w{lay-1} + repmat(b{lay-1},[input_size 1]);
-    %Fix stable ReLUs
-    % This term ~((l_h{lay}==u_h{lay} & u_h{lay}==0)) is added to
-    % handle the cases where l_h=u_h=0. if we do not handle z will be
-    % set to 0 and 1 simoultanously and the problem becomes infeasible.
-%     if ( sum(l_h{lay}>=0)~=0 && ( sum(l_h{lay}>=0)~= sum((l_h{lay}==u_h{lay} & u_h{lay}==0)) ) )
-%         constraints = [constraints,...
-%             z{lay-1}(:, l_h{lay}>=0 & ~((l_h{lay}==u_h{lay} & u_h{lay}==0))) == 1, ...
-%             x{lay}(:, l_h{lay}>=0 & ~((l_h{lay}==u_h{lay} & u_h{lay}==0))) == out{lay-1}(:, l_h{lay}>=0 & ~((l_h{lay}==u_h{lay} & u_h{lay}==0))),...
-%             ];
-%     end
-%         if sum(u_h{lay}<=0)~=0
-%             constraints = [constraints,...
-%             z{lay-1}(:, u_h{lay}<=0 ) == 0,...
-%             x{lay}(:, u_h{lay}<=0) == 0,...
-%             ];
-%         end
-    
 end
 
 % last layer does not have relu!

@@ -1,11 +1,17 @@
+clear
+try
+    load('Data/rounded_inversion.mat')
+catch
+    disp("Rounded Inversion results not found. Make sure to run the experiment first")
+    return
+end
+try
+    load('Data/integer_inversion.mat')
+catch
+    disp("Integer Inversion results not found. Make sure to run the experiment first")
+    return    
+end
 
-load('rounded_inversion.mat')
-load('integer_inversion.mat')
-% load('rounded_inversion_2_6_9_10')
-% for i=[2,6,9,10]
-%     rounded_spec_all{i} = rounded_spec_all_2_6_9_10{i};
-%     obj_val_all{i} = obj_val_all_2_6_9_10{i};
-% end
 
 
 
@@ -35,12 +41,12 @@ end
 ylabel('Reflectance factor')
 xlabel('Wavelength (nm)')
  legend('Discrete inversion','GT','Rounded continuous inversion')
-%  subplot(4,6,16)
+
 
 set(h,'Units','Inches');
 pos = get(h,'Position');
 set(h,'PaperUnits','Inches','PaperSize',[pos(3), pos(4)])
-name_tmp='contoning_integer_inversion.pdf';
+name_tmp='Data/contoning_integer_inversion.pdf';
 print(h,name_tmp,'-dpdf','-r0')
 % mean(cell2mat(obj_all))
 % error_optima = mean(cell2mat(obj_all))

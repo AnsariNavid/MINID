@@ -1,45 +1,4 @@
-clear
-%% Load
-load('photonic_net_3_100_50_100_w_b.mat')
-
-%% The optimization loop
-parpool(128)
-tic
-for n_layer= 2:size(w_numpy,2)/2
-    % Define the subnet for bound computation
-    w_b_net = w_numpy(1:2*(n_layer));
-    % Calculate the tight bounds for big M problrm, if available load them
-    % instead.
-    % [u_h, l_h] = l_u_calc(w_b_net);
-    net_ind = size(w_b_net,2);
-    depth_ind = net_ind/2;
-    
-    
-    lower_bound_all{1} = 0;
-    upper_bound_all{1} = 1;
-    
-    lower_bound = zeros(1,size(w_numpy{2*n_layer-1},2));
-    upper_bound = zeros(1,size(w_numpy{2*n_layer-1},2)); 
-    parfor n_neuron = 1:size(w_numpy{2*n_layer-1},2)
-        n_neuron
-        [lower_bound(n_neuron), upper_bound(n_neuron)] = loop_main(n_neuron, lower_bound_all, upper_bound_all, depth_ind, w_b_net);
-
-    end
-    
-    lower_bound_all{n_layer} = lower_bound;
-    upper_bound_all{n_layer} = upper_bound;
-    
-    
-end
-time = toc
-save('lower_upper_bound_sphere.mat','lower_bound_all','upper_bound_all','time')
-
- 
- 
- 
- 
- 
- function [lower_bound, upper_bound] = loop_main(n_neuron, lower_bound, upper_bound, depth_ind, w_b_net)
+function [lower_bound, upper_bound] = loop_main(n_neuron, lower_bound, upper_bound, depth_ind, w_b_net)
         
         lay_neuron_size(1) = size(double(w_b_net{1})',1);
         for lay =1:depth_ind
@@ -47,20 +6,14 @@ save('lower_upper_bound_sphere.mat','lower_bound_all','upper_bound_all','time')
             b{lay} = double(w_b_net{2*lay});
             lay_neuron_size(lay+1) = size(w{lay},2);
         end
-%         x_b = binvar(1,lay_neuron_size(1));
 
         %% Initializing the variables
-        %Load the target spectra to be reproduced.
-        % target = dataset_approx_spec(1362.72727,:);
-
 
         %coreset size
         input_size = 1; 
 
         % Define the variables and set the always active and always deactive relus.
-%         x{1} = intvar(input_size,lay_neuron_size(1));
-        x_in = intvar(input_size,lay_neuron_size(1));
-        x{1} = x_in/7;
+        x{1} = intvar(input_size,lay_neuron_size(1));
         for lay =2:depth_ind-1
             x{lay} = sdpvar(input_size,lay_neuron_size(lay));
             z{lay-1} = binvar(input_size,lay_neuron_size(lay));
@@ -70,8 +23,6 @@ save('lower_upper_bound_sphere.mat','lower_bound_all','upper_bound_all','time')
         z{depth_ind-1} = binvar(1,1);
         out{depth_ind-1} = x{depth_ind-1} * w{depth_ind-1}(:,n_neuron) + b{depth_ind-1}(n_neuron);
 
-        % last layer does not have relu!
-        % x{5} = x{4} * w{4} + repmat(b{4},[input_size 1]);
         % Define the piecewise linear Relu constraints.
         constraints =[];
         for lay =1:depth_ind-2
@@ -84,8 +35,7 @@ save('lower_upper_bound_sphere.mat','lower_bound_all','upper_bound_all','time')
         end
 
         % Define the selection constraints.
-        constraints = [constraints, 0 <= x{1} , x_in <= 7];
-%         constraints = [constraints, 0 <= x{1} , x{1} <= repmat(x_b,[input_size 1]), sum(x_b)<=2];
+        constraints = [constraints, 0 <= x{1} , x{1} <= 30,  sum(x{1}) == 30];
 
         % Define the objective
         objective =   out{depth_ind-1};
@@ -98,7 +48,4 @@ save('lower_upper_bound_sphere.mat','lower_bound_all','upper_bound_all','time')
         options = sdpsettings('solver','gurobi', 'gurobi.IntFeasTol', 1e-9, 'gurobi.Threads', 0, 'gurobi.TimeLimit', 150, 'savesolveroutput',1);
         sol = optimize(constraints, objective, options);
         upper_bound = -double(sol.solveroutput.result.objbound)+1e-6;
- end
- 
-
-
+end
