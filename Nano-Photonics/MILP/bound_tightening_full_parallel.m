@@ -1,37 +1,33 @@
-%% Load
 clear
+%% Load
 load('photonic_net_3_100_50_100_w_b.mat')
 
-%% Test vals
-% for i=1:10
-%     w_numpy{i}(abs(w_numpy{i})<1e-5)=0;
-% end
-    parpool(128)
+%% The optimization loop
+parpool(128)
 tic
 for n_layer= 2:size(w_numpy,2)/2
-    %
-    n_layer
-    
-    %Load the weights and biases of the neural net.
+    % Define the subnet for bound computation
     w_b_net = w_numpy(1:2*(n_layer));
-    % Calculate the tight bounds for big M problrm, if available load them
-    % instead.
-    % [u_h, l_h] = l_u_calc(w_b_net);
+    % Determine the size and depth of the subnets
     net_ind = size(w_b_net,2);
     depth_ind = net_ind/2;
     
-    
+    % Define the range of the inputs
     lower_bound_all{1} = 0;
     upper_bound_all{1} = 1;
     
+    % Create placeholder  
     lower_bound = zeros(1,size(w_numpy{2*n_layer-1},2));
     upper_bound = zeros(1,size(w_numpy{2*n_layer-1},2)); 
+    
+    % Parallel for loop
     parfor n_neuron = 1:size(w_numpy{2*n_layer-1},2)
         n_neuron
         [lower_bound(n_neuron), upper_bound(n_neuron)] = loop_main(n_neuron, lower_bound_all, upper_bound_all, depth_ind, w_b_net);
 
     end
     
+    % Stack calculated bounds
     lower_bound_all{n_layer} = lower_bound;
     upper_bound_all{n_layer} = upper_bound;
     
@@ -39,11 +35,11 @@ for n_layer= 2:size(w_numpy,2)/2
 end
 time = toc
 save('lower_upper_bound_sphere.mat','lower_bound_all','upper_bound_all','time')
-
+delete(gcp('nocreate'))
  
  
  
- 
+%% Loop Function
  
  function [lower_bound, upper_bound] = loop_main(n_neuron, lower_bound, upper_bound, depth_ind, w_b_net)
         
@@ -105,3 +101,6 @@ save('lower_upper_bound_sphere.mat','lower_bound_all','upper_bound_all','time')
         sol = optimize(constraints, objective, options);
         upper_bound = -double(sol.solveroutput.result.objbound)+1e-6;
  end
+ 
+
+

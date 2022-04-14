@@ -50,9 +50,6 @@ for n_cnt=1:size(n_target,2)
     constraints =[];
     target = myspects(:,n_target(n_cnt))';
     
-    % Ink selection binary variables arg
-    % x_b = binvar(1,lay_neuron_size(1));
-    
     %coreset size arg
     input_size = size(target,1);
     Z = sdpvar(input_size,201);

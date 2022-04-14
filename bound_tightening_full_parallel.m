@@ -9,7 +9,6 @@ run([experimentPath '/params.m'])
 
 load([experimentPath '/' NET_WEIGHTS])
 % Define number of workers for parallelization (arg) (default = 128)
-delete(gcp('nocreate'))
 parpool(POOLSIZE)
 %% The optimization loop
 tic
@@ -48,10 +47,6 @@ for n_layer= 2:size(w_numpy,2)/2
     
 end
 time = toc;
-% save the bounds
-% save name (arg)
 save([experimentPath '/' BOUNDS_OUTPUT_FILENAME],'lower_bound_all','upper_bound_all','time')
-
- 
-
+delete(gcp('nocreate'))
 

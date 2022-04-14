@@ -1,4 +1,4 @@
-disp("Experiments:")
+disp("Select the Experiment:")
 disp("1. Nano-Photonics Inversion (Rounded)")
 disp("2. Nano-Photonics Integer-Constrained Inversion")
 disp("3. Material Selection")
@@ -8,6 +8,7 @@ disp("6. Softrobot")
 disp("7. Contoning Inversion (Rounded)")
 disp("8. Contoning Integer-Constrained Inversion")
 disp("9. Contoning Integer + Rounded")
+disp("10. MILP-NA Combination")
 e = input("Please enter the experiment number:");
 
 
@@ -47,5 +48,8 @@ switch e
         run("Contoning/NN_MILP_integer_optimal.m")
         run("Contoning/plot_gen.m")
     case 10
+        run("MILP_NA_combination/MILP data/bound_tightening_full_parallel.m")
+        run("MILP_NA_combination/MILP data/NN_MILP.m")
+        run("MILP_NA_combination/MILP data/plot_gen.m")
     case 11
 end

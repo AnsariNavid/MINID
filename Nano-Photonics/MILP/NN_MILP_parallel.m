@@ -3,7 +3,7 @@ clear
 % load('Z:\Neural Computational Design\Paper Material\NN Painting  Ink Selection\Kmeans_coreset_200_approx_spec.mat')
 
 % load('../gray_spec_gt.mat')
-load('Data\lower_upper_bound_canon_150s_1e-5w_removed.mat')
+load('lower_upper_bound_canon_150s_1e-5w_removed.mat')
 % load('../canon net/canon_net_w_b.mat')
 
 load('Z:\Neural Computational Design\Paper Material\NA method\gray_spec_gt.mat')
