@@ -1,6 +1,16 @@
-load('Z:\Neural Computational Design\Paper Material\Photonic spheres\MILP\integer_inversion.mat')
-load('Z:\Neural Computational Design\Paper Material\Photonic spheres\MILP\rounded_inversion.mat')
-addpath('./MILP') 
+% run("MILP/Data/params.m")
+try
+    load('MILP/Data/integer_inversion.mat')
+catch
+    disp("The results for Nano-Photonics Integer Inversion not found. Make sure to run the corresponding experiment first")
+end
+
+try
+    load('MILP/Data/rounded_inversion.mat')
+catch
+    disp("The results for Nano-Photonics Rounded Inversion not found. Make sure to run the experiment first")
+end
+addpath('MILP/') 
 
 for i=1:17
     rounded_spec_all{i} = SimpleNeuralNet(rounded_design_all{i}/7);
@@ -55,7 +65,7 @@ xlabel('Wavelength (nm)')
 set(h,'Units','Inches');
 pos = get(h,'Position');
 set(h,'PaperUnits','Inches','PaperSize',[pos(3), pos(4)])
-name_tmp='anano_sphere_performance.pdf';
+name_tmp='MILP/Data/anano_sphere_performance.pdf';
 print(h,name_tmp,'-dpdf','-r0')
 % mean(cell2mat(obj_all))
 % error_optima = mean(cell2mat(obj_all))

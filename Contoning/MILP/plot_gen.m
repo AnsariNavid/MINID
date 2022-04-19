@@ -2,14 +2,13 @@ clear
 try
     load('Data/rounded_inversion.mat')
 catch
-    disp("Rounded Inversion results not found. Make sure to run the experiment first")
+    disp("The results for Nano-Photonics Rounded Inversion not found. Make sure to run the experiment first")
     return
 end
 try
     load('Data/integer_inversion.mat')
 catch
-    disp("Integer Inversion results not found. Make sure to run the experiment first")
-    return    
+    disp("The results for Nano-Photonics Integer Inversion not found. Make sure to run the corresponding experiment first")
 end
 
 

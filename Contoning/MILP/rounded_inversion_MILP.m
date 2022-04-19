@@ -1,12 +1,8 @@
 %% Load
-% clear
-% load('Z:\Neural Computational Design\Paper Material\NN Painting  Ink Selection\Kmeans_coreset_200_approx_spec.mat')
-
-% load('../gray_spec_gt.mat')
-load('lower_upper_bound_contoning.mat')
-load('contoning_net_w_b')
-% load('../canon net/canon_net_w_b.mat')
-load('Z:\Neural Computational Design\Paper Material\Contoning\MILP\printer_300_patch_dataset_reflectance.mat')
+clear
+load('Data/lower_upper_bound_contoning.mat')
+load('Data/contoning_net_w_b')
+load('Data/printer_300_patch_dataset_reflectance.mat')
 
 
 
@@ -36,7 +32,7 @@ end
 
 %% Initializing the variables
 %Load the target spectra to be reproduced.
-load('Z:\Neural Computational Design\Paper Material\Contoning\MILP\printer_300_patch_dataset_reflectance.mat')
+load('Data/printer_300_patch_dataset_reflectance.mat')
 
 n_target = [8,16,45,100,121,...
     127, 128,129,142,146,169,...
@@ -90,7 +86,7 @@ for n_cnt=1:size(n_target,2)
     sol = optimize(constraints, objective, options);
   time_all_nonint(n_cnt) = toc;
 rounded_design_all{n_cnt} = round(double(x{1})-.01);
-rounded_spec_all{n_cnt} = SimpleNeuralNet(round(double(x{1})-.01));
-obj_val_all{n_cnt} = sum(sum(abs(SimpleNeuralNet(round(double(x{1})-0.1))-target)));
+rounded_spec_all{n_cnt} = SimpleNeuralNet(round(double(x{1})-.01),w_numpy);
+obj_val_all{n_cnt} = sum(sum(abs(SimpleNeuralNet(round(double(x{1})-0.1), w_numpy)-target)));
 end
 save('rounded_inversion.mat','time_all_nonint','rounded_design_all','rounded_spec_all','obj_val_all')

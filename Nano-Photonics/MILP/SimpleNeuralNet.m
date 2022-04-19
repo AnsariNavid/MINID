@@ -1,7 +1,5 @@
-function F = SimpleNeuralNet(x)
+function F = SimpleNeuralNet(x,w_numpy)
 % Initialise random weights
-
-load('Data/photonic_net_3_100_50_100_w_b.mat')
 w_1 = double(w_numpy{1})';
 w_2 = double(w_numpy{3})';
 w_3 = double(w_numpy{5})';

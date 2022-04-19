@@ -1,7 +1,6 @@
-function F = SimpleNeuralNet(x)
+function F = SimpleNeuralNet(x, w_numpy)
 % Initialise random weights
 
-load('contoning_net_w_b.mat')
 w_1 = double(w_numpy{1})';
 w_2 = double(w_numpy{3})';
 w_3 = double(w_numpy{5})';

@@ -81,8 +81,8 @@ for n_cnt=1:size(n_target,2)
     time = toc;
     time_all_nonint(n_cnt) = time;
     rounded_design_all{n_cnt} = round(double(x{1}*7));
-    rounded_spec_all{n_cnt} = SimpleNeuralNet(round(double(x{1}*7)/7));
-    obj_val_all{n_cnt} = sum(sum(abs(SimpleNeuralNet(round(double(x{1}*7))/7)-target)));
+    rounded_spec_all{n_cnt} = SimpleNeuralNet(round(double(x{1}*7)/7), w_numpy);
+    obj_val_all{n_cnt} = sum(sum(abs(SimpleNeuralNet(round(double(x{1}*7))/7,w_numpy)-target)));
     gt_spec_all{n_cnt} = target;
 end
 save('Data/rounded_inversion.mat','time_all_nonint','rounded_design_all','rounded_spec_all','obj_val_all','gt_spec_all')
