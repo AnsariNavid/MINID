@@ -1,4 +1,4 @@
-addpath('spectural transformation')
+addpath('..\..\44-ink-net\MILP\spectural transformation')
 L=7;
 tmp= 0.05:0.001:0.95;
 % subplot(L,1,1)
