@@ -38,9 +38,8 @@ end
 graysample_all = [];
 time_all= [];
 % parpool(128)
-for i=800:808
+parfor i=1:size(gray_spec,1)
     i
-%     size(gray_spec,1)
     spec_test = double(gray_spec(i,:));
   [graysample, time] = main_loop(spec_test, l_h, u_h, w_b_net);
   graysample_all = [graysample_all ;graysample]; 
@@ -48,4 +47,4 @@ for i=800:808
   time
   
 end
-save('Data/MILP_grayramp_test.mat','time_all','graysample_all')
+save('Data/MILP_grayramp.mat','time_all','graysample_all')
