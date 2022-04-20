@@ -1,6 +1,6 @@
 
 load('two_samples_robustness.mat')
-load('Z:\Neural Computational Design\Paper Material\robustness\meta material net\backprob_loss_NA.mat')
+load('..\NN\backprob_loss_NA.mat')
 for i =1:2
  
 h=figure;   
