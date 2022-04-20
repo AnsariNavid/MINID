@@ -18,7 +18,7 @@ class MultiLayerPerceptron_forward(nn.Module):
 
         layers.append(nn.Linear((hidden_layers[len(hidden_layers)-1]), (num_classes)))
         self.layers = nn.Sequential(*layers)
-
+        self.hidden_layers = hidden_layers
     def forward(self, x):
         #################################################################################
         # Implement the forward pass computations                                 #

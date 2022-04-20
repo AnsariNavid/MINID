@@ -26,12 +26,12 @@ print('Using device: %s'%device)
 #--------------------------------
 # Hyper-parameters
 #--------------------------------
-input_size = 44
+input_size = 4
 hidden_size = [50,50]
 num_classes = 31
-num_epochs = 60
+num_epochs = 40
 # batch_size = 200
-learning_rate = 2*1e-3
+learning_rate = 5*1e-3
 learning_rate_decay = 0.95
 reg=0.001
 
@@ -39,11 +39,11 @@ reg=0.001
 
 
 
-mat = scipy.io.loadmat('spec_dataset.mat')
-SpecData=mat['spec_dataset']
+mat = scipy.io.loadmat('Dataset_approx_spec.mat')
+SpecData=mat['Dataset_approx_spec']
 
-mat = scipy.io.loadmat('dataset_halftone.mat')
-HalftoneData=mat['dataset_halftone']
+mat = scipy.io.loadmat('halftone_reshape.mat')
+HalftoneData=mat['halftone_reshape']
 
 
 
@@ -56,7 +56,7 @@ torch.manual_seed(0)
 lengths = [int(len(dataset)*0.8), len(dataset)-int(len(dataset)*0.8)]
 
 train_dataset, val_dataset = torch.utils.data.random_split(dataset, lengths)
-train_loader = torch.utils.data.DataLoader(dataset=train_dataset, batch_size=31*10)
+train_loader = torch.utils.data.DataLoader(dataset=train_dataset, batch_size=31)
 val_loader = torch.utils.data.DataLoader(dataset=val_dataset, batch_size=31)
 
 
@@ -150,7 +150,7 @@ for epoch in range(num_epochs):
 
 
 # save the model
-torch.save(model_HalftoneTospec.state_dict(), '44ink_net_50_50.ckpt')
+torch.save(model_HalftoneTospec.state_dict(), 'Duotone_net_50_50.ckpt')
 
 
 
