@@ -31,23 +31,19 @@ for lay =1:depth_ind
 end
 
 
-%% Initializing the variables
-%Load the target spectra to be reproduced.
-
 spec_test = double(gray_spec(401,:));
 
 
 constraints =[];
 target = spec_test;
-input_size = size(target,1);
-% Ink selection binary variables
-% x_b = binvar(1,lay_neuron_size(1));
+
 %coreset size
 input_size = size(target,1);
 Z = sdpvar(input_size,31);
+
 % Define the variables and set the always active and always deactive relus.
 x{1} = sdpvar(input_size,lay_neuron_size(1));
-% x{1} = double(squeeze(backprob_inks))';
+
 for lay =2:depth_ind
     x{lay} = sdpvar(input_size,lay_neuron_size(lay),'full');
     z{lay-1} = binvar(input_size,lay_neuron_size(lay),'full');
@@ -56,8 +52,8 @@ end
 
 % last layer does not have relu!
 y = x{end} * w{end} + repmat(b{end},[input_size 1]);
-% Define the piecewise linear Relu constraints.
 
+% Define the piecewise linear Relu constraints.
 for layer =1:depth_ind-1
     constraints = [constraints,
         x{layer+1} >= out{layer},...
@@ -68,7 +64,6 @@ for layer =1:depth_ind-1
 end
 
 % Define the selection constraints.
-% constraints = [constraints, 0 <= x{1} , x{1} <= repmat(x_b,[input_size 1]), sum(x_b)<=12, Z >= (y-target), Z >= -(y-target)];
 constraints = [constraints, 0 <= x{1} , x{1} <= 1, Z >= (y-target), Z >= -(y-target)];
 
 % Define the objective

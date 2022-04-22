@@ -7,8 +7,8 @@ function [CIEXYZ, LAB] = Spec2LAB(lightSourceTag,CIETag,spec)
 
 % [file,path] = uigetfile('*.xlsx','upload the light source and the color matching functions' );
 file='StandardsCIE.xlsx';
-path='Z:\thesis\Navid\CAM\Mixed Integer Ink Selection\exercise\';
-[~, ~, raw] =xlsread([path file],'10 nm');
+% path='Z:\thesis\Navid\CAM\Mixed Integer Ink Selection\exercise\';
+[~, ~, raw] =xlsread(file,'10 nm');
 
 
 raw = raw(:,1:42);

@@ -1,6 +1,6 @@
 
-load('two_samples_robustness.mat')
-load('..\NN\backprob_loss_NA.mat')
+load('Data/two_samples_robustness.mat')
+load('Data/backprob_loss_NA.mat')
 for i =1:2
  
 h=figure;   
@@ -32,7 +32,7 @@ set(gca,'FontSize',12)
 set(h,'Units','Inches');
 pos = get(h,'Position');
 set(h,'PaperPositionMode','Auto','PaperUnits','Inches','PaperSize',[pos(3)-0.15, pos(4)])
-print(h,sprintf('robustness_test_%d.pdf',i),'-dpdf','-r0')
+print(h,sprintf('Data/robustness_test_%d.pdf',i),'-dpdf','-r0')
 
 
 end
