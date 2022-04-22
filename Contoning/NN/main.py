@@ -16,8 +16,8 @@ def train_model():
 
     training_tensor_datasets, testing_tensor_datasets = dataset.get_training_testing_tensor_datasets(
         tensor_dataset=dataset.create_tensor_dataset(
-            dataset.load_tensor_from_mat_file(path='spectrum.mat', key='spectrum_adj'),
-            dataset.load_tensor_from_mat_file(path='ink_dset.mat', key='ink_dset')
+            dataset.load_tensor_from_mat_file(path='ink_dset.mat', key='ink_dset'),
+            dataset.load_tensor_from_mat_file(path='spectrum.mat', key='spectrum_adj')
         ),
         train_split_ratio=0.8
     )
@@ -34,6 +34,7 @@ def train_model():
         learning_rate=config.LEARNING_RATE,
         learning_rate_decay=config.LEARNING_RATE_DECAY,
         train_dataset_loader=training_data_loader,
+        test_dataset_loader=testing_data_loader,
         number_of_epochs=config.NUMBER_OF_EPOCHS
     )
 

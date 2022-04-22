@@ -5,7 +5,7 @@ from torch.nn import Module
 from torch.optim import Optimizer
 from torch.utils.data import DataLoader
 
-from neural_network import settings, utils
+from neural_network import settings, utils, test
 
 
 def _train_forward_network_one_epoch(model: Module, criterion: Callable[[Tensor, Tensor], Tensor], optimizer: Optimizer, train_dataset_loader: DataLoader, epoch_number: int, number_of_epochs: int) -> None:
@@ -26,7 +26,7 @@ def _train_forward_network_one_epoch(model: Module, criterion: Callable[[Tensor,
     print()
 
 
-def train_forward_network(model: Module, criterion: Callable[[Tensor, Tensor], Tensor], optimizer: Optimizer, learning_rate: float, learning_rate_decay: float, train_dataset_loader: DataLoader, number_of_epochs: int) -> None:
+def train_forward_network(model: Module, criterion: Callable[[Tensor, Tensor], Tensor], optimizer: Optimizer, learning_rate: float, learning_rate_decay: float, train_dataset_loader: DataLoader, test_dataset_loader: DataLoader, number_of_epochs: int) -> None:
     print("Training Forward-Network ...")
     model.train()
     for epoch_number in range(1, number_of_epochs + 1, 1):
@@ -40,6 +40,11 @@ def train_forward_network(model: Module, criterion: Callable[[Tensor, Tensor], T
         )
         learning_rate *= learning_rate_decay
         utils.custom_update_learning_rate(optimizer=optimizer, learning_rate=learning_rate)
+        test.test_forward_network(
+            model=model,
+            criterion=criterion,
+            test_dataset_loader=test_dataset_loader
+        )
     print("Forward-Network Trained.")
     print()
     print()
