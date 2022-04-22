@@ -49,7 +49,7 @@ def train_model():
 def save_model_weights_and_biases():
     forward_network = model.create_linear_sequential_model(layers_size=config.MODEL_LAYERS)
     forward_network = utils.load_model(model=forward_network, path=f'{config.MODEL_NAME}.ckpt')
-    utils.save_model_weights_and_biases(model=forward_network, path=os.path.join(os.path.dirname(os.path.dirname(os.path.realpath(__file__))), 'MILP', 'contoning_net_w_b.mat'), key='w_numpy')
+    utils.save_model_weights_and_biases(model=forward_network, path=os.path.join(os.path.dirname(os.path.dirname(os.path.realpath(__file__))), 'MILP', 'Data', 'contoning_net_w_b.mat'), key='w_numpy')
 
 
 if os.path.exists(f'{config.MODEL_NAME}.ckpt'):
