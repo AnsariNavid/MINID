@@ -1,6 +1,6 @@
 from typing import Tuple
 
-import scipy
+import scipy.io
 import torch
 from torch import Tensor
 from torch.utils.data import DataLoader, TensorDataset, random_split

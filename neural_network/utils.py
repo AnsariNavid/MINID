@@ -1,7 +1,7 @@
 import random
 
 import numpy as np
-import scipy
+import scipy.io
 import torch
 import torch.nn as nn
 from torch.nn import Module
