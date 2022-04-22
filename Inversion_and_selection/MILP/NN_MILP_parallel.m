@@ -37,7 +37,6 @@ time_all= [];
 area_coverage_all = [];
 % parpool(64)
 parfor i=1:size(spec_map,1)
-    i
   spec_test = double(spec_map(i,:));
   MILP_map = [];
   time = [];

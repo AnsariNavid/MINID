@@ -13,7 +13,7 @@ end
 addpath('MILP/') 
 
 for i=1:17
-    rounded_spec_all{i} = SimpleNeuralNet(rounded_design_all{i}/7);
+    rounded_spec_all{i} = SimpleNeuralNet(rounded_design_all{i}/7, w_numpy);
 end
 h=figure;
 cnt = 0;

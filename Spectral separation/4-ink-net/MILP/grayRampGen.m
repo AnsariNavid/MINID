@@ -16,15 +16,14 @@ xyzBarIlluminants
 
 % title('Ground Truth')
 
- set(gca,'FontSize',15)   
-set(h,'Units','Inches');
+set(gca,'FontSize',15)
+set(h,'Units','Inches', 'Name', 'Gray Ramp GT');
 pos = get(h,'Position');
 set(h,'PaperPositionMode','Auto','PaperUnits','Inches','PaperSize',[pos(3), pos(4)])
-print(h,'GT_grayramp.pdf','-dpdf','-r0')
-
+print(h,'Data/GT_grayramp.pdf','-dpdf','-r0')
 
 %%
-load('Data\MILP_grayramp.mat')
+load('Data/MILP_grayramp.mat')
 
 h=figure;
 gray_spec =  graysample_all;
@@ -38,7 +37,7 @@ imshow(rgb_gray);
 
 
  set(gca,'FontSize',15)   
-set(h,'Units','Inches');
+set(h,'Units','Inches', 'Name', 'MILP Gray 4-Ink');
 pos = get(h,'Position');
 set(h,'PaperPositionMode','Auto','PaperUnits','Inches','PaperSize',[pos(3), pos(4)])
-print(h,'MILP_gray_4ink.pdf','-dpdf','-r0')
+print(h,'Data/MILP_gray_4ink.pdf','-dpdf','-r0')

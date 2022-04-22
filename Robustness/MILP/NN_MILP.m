@@ -1,27 +1,15 @@
 %% Load
 % clear
-% load('Z:\Neural Computational Design\Paper Material\NN Painting  Ink Selection\Kmeans_coreset_200_approx_spec.mat')
 
-% load(z'Z:\Neural Computational Design\MILP convs layers\canon net\NN_metamaterial_w_b.mat')
-load('backprob_spec_NA.mat')
-load('backprob_designs_NA.mat')
-load('NN_metamaterial_4lay_500_w_b.mat')
-load('lower_upper_bound_metamaterial.mat')
+load('Data/backprob_spec_NA.mat')
+load('Data/backprob_designs_NA.mat')
+load('Data/NN_metamaterial_4lay_500_w_b.mat')
+load('Data/lower_upper_bound_metamaterial.mat')
 %% Test vals
 
 l_h = lower_bound_all;
 u_h = upper_bound_all;
-% l_h{1} = -1;
-% u_h{2} = 1;
-% for i=2:5
-% l_h{i} = -10;
-% u_h{i} = 10;
-% end
-
-%Load the weights and biases of the neural net.
 w_b_net = w_b_model;
-% Calculate the tight bounds for big M problrm, if available load them
-% instead.
 
 net_ind = size(w_b_net,2);
 depth_ind = 4;
@@ -111,4 +99,4 @@ time_all{i}=time;
 deviation_all{i}= -double(objective);
 
 end
-save('robustmess_results.mat','time_all','deviation_all')
+save('Data/robustness_results.mat','time_all','deviation_all')

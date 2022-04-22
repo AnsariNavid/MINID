@@ -10,7 +10,7 @@ if isfile('Data/lower_upper_bound_metamaterial_upto_lay4_4lay_500.mat')
     end
 end
 
-load('NN_metamaterial_4lay_500_w_b.mat')
+load('Data/NN_metamaterial_4lay_500_w_b.mat')
 
 %% Test vals
 % for i=1:10
@@ -48,4 +48,4 @@ for n_layer= 2:4
     
 end
 time = toc
-save('lower_upper_bound_metamaterial_upto_lay4_4lay_500.mat','lower_bound_all','upper_bound_all', 'time')
+save('Data/lower_upper_bound_metamaterial_upto_lay4_4lay_500.mat','lower_bound_all','upper_bound_all', 'time')

@@ -1,13 +1,13 @@
 
 %%
 
-load('.\Matlab_data\Mesh_points.mat')
-load('.\soft_robot_w_b_128_128.mat')
-load('.\Matlab_data\Performances_all.mat')
-load('.\Matlab_data\obstacles_1_100_50000.mat')
-load('.\softrobot_withObstacle_zeta_0.2.mat')
-load('.\Matlab_data\triangles.mat')
-load('.\Matlab_data\targets.mat')
+load('Data/Mesh_points.mat')
+load('Data/soft_robot_w_b_128_128.mat')
+load('Data/Performances_all.mat')
+load('Data/obstacles_1_100_50000.mat')
+load('Data/softrobot_withObstacle_zeta_0.2.mat')
+load('Data/triangles.mat')
+load('Data/targets.mat')
 
 
 
@@ -78,4 +78,4 @@ set(gca,'FontSize',20)
 set(h,'Units','Inches');
 pos = get(h,'Position');
 set(h,'PaperPositionMode','Auto','PaperUnits','Inches','PaperSize',[pos(3)-0.15, pos(4)])
-print(h,'soft_robot_teaser.pdf','-dpdf','-r0')
+print(h,'Data\soft_robot_teaser.pdf','-dpdf','-r0')

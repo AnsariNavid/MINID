@@ -1,4 +1,4 @@
-sample1_2 = load('robustmess_results.mat');
+sample1_2 = load('robustness_results.mat');
 devi = zeros(2,20);
 all_time = zeros(2,20);
 
