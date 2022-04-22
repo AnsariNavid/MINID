@@ -1,4 +1,4 @@
-MODEL_NAME = 'Duotone_net_50_50'  # Make this unique for each experiment
+MODEL_NAME = '44ink_net_50_50'  # Make this unique for each experiment
 
 MODEL_LAYERS = [4, 50, 50, 31]
 LEARNING_RATE = 5*1e-3
