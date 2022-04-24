@@ -70,12 +70,13 @@ for i = 101:100:401
 
     logPath = sprintf(logPathTemplate,i);
     
-    delete(logPath) % Delete existing log file
     timeLim = input("Please enter the time limit for the optimizer (default=1000s):\n");
     if isempty(timeLim)
         timeLim = 1000;
     end
     
+    delete(logPath) % Delete existing log file
+
     % Define the objective
     objective =   sum(sum(Z));
     options = sdpsettings('solver','gurobi', 'gurobi.Threads', 0,  'gurobi.MIPFocus', 0,'gurobi.LogFile', logPath, 'gurobi.Timelimit', 1000);
