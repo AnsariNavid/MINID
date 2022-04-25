@@ -70,9 +70,9 @@ for i = 101:100:401
 
     logPath = sprintf(logPathTemplate,i);
     
-    timeLim = input("Please enter the time limit for the optimizer (default=1000s):\n");
+    timeLim = input("Please enter the time limit for the optimizer (default=5000s):\n");
     if isempty(timeLim)
-        timeLim = 1000;
+        timeLim = 5000;
     end
     
     delete(logPath) % Delete existing log file
