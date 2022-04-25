@@ -16,6 +16,10 @@ u_h = upper_bound_all;
 w_b_net = w_numpy;
 
 logPathTemplate = 'Data/sample_%i_4lay_150.log';
+timeLim = input("Please enter the time limit for the optimizer (default=5000s):\n");
+if isempty(timeLim)
+    timeLim = 5000;
+end
 
 for i = 101:100:401
     % Determine the size and depth of the net
@@ -70,16 +74,13 @@ for i = 101:100:401
 
     logPath = sprintf(logPathTemplate,i);
     
-    timeLim = input("Please enter the time limit for the optimizer (default=5000s):\n");
-    if isempty(timeLim)
-        timeLim = 5000;
-    end
+
     
     delete(logPath) % Delete existing log file
 
     % Define the objective
     objective =   sum(sum(Z));
-    options = sdpsettings('solver','gurobi', 'gurobi.Threads', 0,  'gurobi.MIPFocus', 0,'gurobi.LogFile', logPath, 'gurobi.Timelimit', 1000);
+    options = sdpsettings('solver','gurobi', 'gurobi.Threads', 0,  'gurobi.MIPFocus', 0,'gurobi.LogFile', logPath, 'gurobi.Timelimit', timeLim);
     tic
     sol = optimize(constraints, objective, options);
     time = toc;
