@@ -1,5 +1,5 @@
-load('../NA data/backprob_loss_NA_150_4000samples.mat')
-load('../NA data/backprob_time_NA_150_4000samples.mat')
+load('../NA/backprob_loss_NA_150_4000samples.mat')
+load('../NA/backprob_time_NA_150_4000samples.mat')
 %%
 load('Data/sample_101_4lay_150_log.mat')
 
