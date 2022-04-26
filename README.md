@@ -5,13 +5,17 @@ This repository contains code for the following paper:
 + [Mixed Integer Neural Inverse Design (arxiv)](https://arxiv.org/pdf/2109.12888.pdf)
 
 ## Requirements
-YALMIP Version 31-March-2021
-Gurobi v 9.01
-
++ YALMIP Version 31-March-2021
++ Gurobi v 9.01
++ NumPy
++ SciPy
++ PyTorch v 1.7.1
 
 ## Instructions
 For the matlab code, install `Gurobi` and `Yalmip`, and add yalmip to the matlab path.
 Run `main.m` and follow the given instuctions to run each experiment or plot the results.
+
+For the python code, install `PyTorch`, `NumPy`, and `SciPy` then for each experiment there is a `main.py` and `config.py` that you can run `main.py` and set the hyperparameters in the `config.py`.
 
 
 ## Code Structure
