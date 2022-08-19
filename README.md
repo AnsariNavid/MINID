@@ -30,6 +30,6 @@ The code for each experiment is in a separate directory. Each directory correspo
 + `MILP_NA_combination`: Combination of MILP and NA from section 4.5
 + `Robustness`: Robustness Analysis from section 4.6
 
-## Upcomming update
+## upcoming update
 Currently the optimization part is performed via Matlab. We are working on a solution to run everything on python.
 
