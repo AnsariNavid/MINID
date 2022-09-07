@@ -1,4 +1,4 @@
-MODEL_NAME = '8ink_net_4lay_150'  # Make this unique for each experiment
+MODEL_NAME = '8ink_net_4lay_150_nn'  # Make this unique for each experiment
 
 MODEL_LAYERS = [8, 150, 150, 150, 150, 31]
 LEARNING_RATE = 1e-3
